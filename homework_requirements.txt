@@ -1,0 +1,248 @@
+1 
+ CMPE  224-343 
+Fall 2025  
+Programming Homework 4 
+ 
+This assignment is due by 23:5 9 on Wednesday  17, December  2025. 
+ 
+You are welcome to ask your HW related questions. You should  use only one of these options:  
+1. Moodle Homework Question Forum : HW Question -and-Answer (Q&A) Forum on 
+Moodle is always available. Use the “Forum” link at the course Moodle page.  
+2. Homework RECITATION HOURS : There will be two Q&A RECITATION HOURs  
+on the following days:  
+• CMPE 224-343 HW1  OfficeHour1:  December  5 Friday, 15:00-16:00, Zoom ID:  
+https://tedu.zoom.us/j/93346090707  
+• CMPE2 24-343 HW1  OfficeHour2:  December  12 Friday, 15:00 -16:00, Zoom ID: 
+https://tedu.zoom.us/j/97985693924  
+ 
+Additionally, the tutors will be able to help you understand the homework requirements. Please 
+see the LMS page for their office hours.  
+You are allowed to complete this assignment as a group of only 2 people . If you choose to work 
+with a partner, please add both of your names to the Excel file I shared on LMS until 7 
+December  Sunday  23:59 . After this deadline, no more names can be added , and you will have 
+to complete the assignment individually .  
+Note: Please make sure that you have read the HW document well before participating. 
+However, no HW related questions will be accepted except from the above options.  
+PROGRAMMING TASK  
+You must implement your own string processing and sorting algorithms  inspired by the 
+course/textbook. Do not use external libraries or .jar files. The following are not allowed : 
+built -in sorting utilities (e.g., Arrays.sort, Collections.sort, stream -based sorts), regex 
+engines (Pattern, Matcher), or third -party search/sort packages.  Submissions that do not 
+implement the required algorithms  will not be evaluated . 
+Question 1 (50 points) : 
+You have joined the Central City Hospital as the engineer responsible for the nightly laboratory 
+processing queue. Each night, thousands of samples arrive from multiple units. Each sample is 
+assigned a sample code that is used to track it in every internal system.  
+The sample code is an alphanumeric string over the characters [0 –9A–Z]. For example:  2 
+ • A9Z13B  
+• 0001AB  
+• LAB2025  
+• Z0Z0Z0  
+For large nightly batches, comparison -based sorting (e.g., Merge Sort, Heap Sort) becomes a 
+bottleneck. The hospital IT team wants to experiment with string -oriented radix sorting 
+algorithms and compare them with more “classic” comparison -based sorts.  
+Your task in this question is to implement three radix -based string sorting algorithms and then 
+compare them (both theoretically and experimentally) with at least two comparison -based sorting 
+algorithm you know from the course (e.g., Merge Sort, Heap Sort, Quick Sort, Insertion Sort for 
+smaller inputs, etc.).  Your comparison should clearly discuss both running time behavior and the 
+effect of string length on performance.  
+Required algorithms  
+You must implement the following three algorithms yourself (no built -in sorts):  
+1. LSD Radix Sort  (Least -Significant -Digit first)  
+o Assumption: All sample codes in the input have the same fixed length L.  
+o Sort an array of N codes stably, using radix -based passes from the least significant 
+character to the most significant.  
+2. MSD Radix Sort  (Most -Significant -Digit first)  
+o Input may contain codes of different lengths.  
+o Implement a recursive MSD radix sort that starts from the most significant 
+character and recursively sorts subarrays (buckets).  
+o You should handle variable -length keys correctly (e.g., treating “end of string” 
+consistently).  
+3. 3-way Radix Quicksort  
+o Implement the 3 -way radix quicksort variant for strings (as discussed in lecture / 
+textbook).  
+o It should partition the array into <, =, and > groups based on the current character 
+and then recurse appropriately.  3 
+ Important:  You must not use Arrays.sort, Collections.sort, stream -based sorts, or any external 
+sorting packages in your implementations for this assignment . All three required algorithms 
+(LSD, MSD, 3 -way radix quicksort) must be implemented by you.  
+Input  Format : 
+• First line: integer N (number of sample codes).  
+• Next N lines: one sample code code per line. Each code:  
+o consists only of characters in [0 –9A–Z]; 
+o has length at least 1.  
+Output  Format : 
+• Read N and the N codes,  
+• Sort them according to lexicographic order over [0 –9A–Z], 
+• Print the sorted array, one code per line.  
+Sample Input:  
+ 
+10 
+A9Z13B2024QWER1234X  
+LAB2025XYZ900ABCD77  
+0001AB99TTQPL9988ZZ  
+Z0Z0Z0A1B2C3D4E5F6G  
+A9Z130GGTT229QWER00  
+LAB000QWERTYU112233  
+MNBV12PLM0987QAZWSX  
+QWERTY12345ABZXCVBN  
+X0X0X0Z9Z9Z99ASDFGH  
+ABCD2024XYZKKPLMNBV  
+ 
+Sample Output:  
+ 
+LSD: 
+0001AB99TTQPL9988ZZ  
+A9Z130GGTT229QWER00  
+A9Z13B2024QWER1234X  
+ABCD2024XYZKKPLMNBV  
+LAB000QWERTYU112233  
+LAB2025XYZ900ABCD77  
+MNBV12PLM0987QAZWSX  
+QWERTY12345ABZXCVBN  
+X0X0X0Z9Z9Z99ASDFGH  
+Z0Z0Z0A1B2C3D4E5F6G  
+ 
+MSD: 4 
+ 0001AB99TTQPL9988ZZ  
+A9Z130GGTT229QWER00  
+A9Z13B2024QWER1234X  
+ABCD2024XYZKKPLMNBV  
+LAB000QWERTYU112233  
+LAB2025XYZ900ABCD77  
+MNBV12PLM0987QAZWSX  
+QWERTY12345ABZXCVBN  
+X0X0X0Z9Z9Z99ASDFGH  
+Z0Z0Z0A1B2C3D4E5F6G  
+ 
+RadixQuick:  
+0001AB99TTQPL9988ZZ  
+A9Z130GGTT229QWER00  
+A9Z13B2024QWER1234X  
+ABCD2024XYZKKPLMNBV  
+LAB000QWERTYU112233  
+LAB2025XYZ900ABCD77  
+MNBV12PLM0987QAZWSX  
+QWERTY12345ABZXCVBN  
+X0X0X0Z9Z9Z99ASDFGH  
+Z0Z0Z0A1B2C3D4E5F6G  
+ 
+• You need to upload your code into VPL on LMS for each question.  If you do not upload 
+your code into VPL on LMS, your homework will not be graded.  
+• The Java sources should be WELL DOCUMENTED as comments, as part of your grade will 
+be based on the level of your comments.  
+• You need to upload  maximum -3 page s PDF report document that explains  your own 
+answers for programming task  in a clearly readable PA report format (refer to PA REPORT 
+FORMAT  section) . 
+ 
+PA REPORT FORMAT  
+ 
+A programmi ng assignment report is a self -description of a programming assignment and your 
+solution.  The report must not be hand -written. You may u se a word processor or the on -line 
+editor of your choice  and prepare as a PDF document . The report must be grammatically correct 
+and use complete English sentences.  Each report should  include the following sections , in the 
+order given:  
+Information  (%2.5) : This section includes your ID, name, section, assignment number 
+information properly.  5 
+ Problem Statement and Code Design  (%15) : Include a brief summary of the problem and/or 
+your sub-tasks to be completed in this assignment.  You should s how your modular design 
+rationale by creating a structure chart that indicates your top -down, stepwise refinement of the 
+problem solution. You may create the structure chart  using available graphical tools like MS 
+PowerPoint, SmartDraw etc.  
+Implementation  and Functionality  (%20) : Since you have modular source code, you should 
+describe each sub -module (program) in this section. Each sub -module should include names and 
+types of any input/output parameters as well as the pseudocode algorithm that used for 
+completing its task. By this way, you give meaning to each chart boxes from the previous 
+section.  
+Testing  (%7.5) : You should provide a tester class that is able to identify key test points of your 
+program. This class should be able to generate additional (apart from the given sample 
+input/output) test data for the purpose of being clear on what aspects of the solution are being 
+tested with each set. This section should also include a description of any program  bugs  that is, 
+tests which has incorrect results.  You should write these to d escribe your tests, summarize your 
+results, and argue that they cover all types of program behavior.   
+Final Assessments  (%5) : In this final section, you should briefly answer the following 
+questions:  
+1. What were the trouble points in completing this assignment?  
+2. Which parts were the most challenging for you?  
+3. What did you like about the assignment? What did you learn from it?  
+4. Did you use any Artificial Intelligence (AI) tools (e.g., ChatGPT, Copilot, Gemini, etc.) 
+while completing this assignment?  
+a. If yes, specify which tools  you used and how you used them (e.g., to clarify a 
+concept, check logic, debug, or generate comments).  
+b. How did you ensure that your final submission reflects your own understanding 
+and original work ? 
+5. How did AI assistance (if used) affect your learning process?  
+a. Did it make problem -solving easier, or did it change how you approached the 
+task?  
+b. What are the ethical boundaries  you think should apply when using AI in 
+academic work?  
+GRADING:  
+• Codes ( %50  for Q1 )  
+o Available test cases evaluation on VPL: %15  
+o Hidden test cases evaluation: %15  
+o Approach to the problem : %20  
+• Report ( %50: for Q1 ) 6 
+ o Information: %2.5  
+o Problem Statement and Code design: %15  
+o Implementation, Functionality: %20  
+o Testing: %7.5  
+o Final Assessments: %5  
+IMPORTANT  
+IMPORTANT NOTES: Do not start your homework before reading these notes!!!  
+ 
+1. This assignment is due by 23:59 on Wednes day, December  17th.  
+ 
+2. You should upload your homework to LMS  before the deadline. No hardcopy submission 
+is needed.  You should upload your codes into VPL and your report into submission place 
+on LMS.  
+ 
+3. The standard rules about late homework submissions apply ( 20 points will be deducted 
+for each late day ). Please see the course syllabus for further discussion of the late 
+homework policy as well as academic integrity.  
+ 
+4. You ARE NOT ALLOWED to modify the given method names. However, if necessary, 
+you may define additional data members and member functions.  
+ 
+5. Your classes’ name MUST BE as shown in the homework description.  
+ 
+6. The submissions that do not obey these rules will not be graded.  
+ 
+7. To increase the efficiency of the grading process as well as the readability of your code, 
+you have to follow the following instructions about the format and general layout of your 
+program.  
+ 
+8. Do not forget to write down your id, name, section, assignment number or any other 
+information relevant to your program in the beginning of your Java files. Example:  
+ 
+//-----------------------------------------------------  
+// Title: Scheduler tester class  
+ // Author: Name/Surname  
+// ID: 2100000000  
+// Section: 1  
+// Assignment: 1 
+// Description: This class tests the …  
+//-----------------------------------------------------  
+ 
+9. Since your codes will be checked without your observation, you should report everything 
+about your implementation. Add detailed comments to your classes, functions, 
+declarations etc. Make sure that you explain each function in the beginning of your 
+function structure. Example:  7 
+  
+void setVariable(char varName, int varValue)  
+     //--------------------------------------------------------  
+     // Summary: Assigns a value to the variable whose  
+     // name is given.  
+     // Precondition: varName is a char and varValue is an  
+     // integer  
+     // Postcondition: The value of the variable is set.  
+     //--------------------------------------------------------  
+     { 
+// Body of the function  
+  } 
+ 
+10. Indentation, indentation, indentation...  
+ 
+11. This homework will be graded by your TA, Deniz Merve Uzun . Thus, you may ask her 
+your hom ework related questions through  HW forum on Moodle course page . You are 
+also welco me to ask your course tutors Alperen Karadağ, Aysel Arpacı or Mert Temür 
+for help.  
